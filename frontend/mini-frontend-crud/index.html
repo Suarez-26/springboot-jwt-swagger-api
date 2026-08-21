@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoStore · CRUD Tester</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TecnoStore</h1>
+      <p>Mini frontend para probar el CRUD del backend Spring Boot</p>
+    </div>
+    <div class="server">
+      <span id="statusDot" class="dot off"></span>
+      <span id="statusText">Sin autenticar</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginCard" class="card login-card">
+      <h2>Iniciar sesión</h2>
+      <p class="muted">El backend usa JWT. Credenciales configuradas en el proyecto: <b>admin / 1234</b>.</p>
+      <form id="loginForm">
+        <div class="grid two">
+          <label>Usuario<input id="username" value="admin" required></label>
+          <label>Contraseña<input id="password" type="password" value="1234" required></label>
+        </div>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+      <div id="loginMsg" class="message"></div>
+    </section>
+
+    <section id="app" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="productos">Productos</button>
+        <button class="tab" data-tab="ventas">Ventas</button>
+        <button class="tab" data-tab="detalles">Detalles de venta</button>
+      </nav>
+
+      <section id="productos" class="tab-content active">
+        <div class="section-head">
+          <div><h2>CRUD de productos</h2><p class="muted">POST · GET · GET/{id} · PUT/{id} · DELETE/{id}</p></div>
+          <button class="secondary" onclick="loadProductos()">Actualizar</button>
+        </div>
+        <div class="card form-card">
+          <h3 id="productoFormTitle">Crear producto</h3>
+          <form id="productoForm">
+            <input type="hidden" id="productoId">
+            <div class="grid four">
+              <label>Nombre<input id="productoNombre" required minlength="2" maxlength="50"></label>
+              <label>Descripción<input id="productoDescripcion" required minlength="2" maxlength="50"></label>
+              <label>Precio compra<input id="precioCompra" type="number" min="0.01" step="0.01" required></label>
+              <label>Precio venta<input id="precioVenta" type="number" min="0.01" step="0.01" required></label>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit">Guardar</button>
+              <button class="ghost" type="button" onclick="resetProducto()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="buscarProducto" placeholder="Buscar por nombre..." oninput="buscarProductos()">
+            <button class="secondary" onclick="loadProductos()">Todos</button>
+          </div>
+          <div id="productosTable"></div>
+        </div>
+      </section>
+
+      <section id="ventas" class="tab-content">
+        <div class="section-head">
+          <div><h2>CRUD de ventas</h2><p class="muted">La fecha y el total son obligatorios.</p></div>
+          <button class="secondary" onclick="loadVentas()">Actualizar</button>
+        </div>
+        <div class="card form-card">
+          <h3 id="ventaFormTitle">Crear venta</h3>
+          <form id="ventaForm">
+            <input type="hidden" id="ventaId">
+            <div class="grid two">
+              <label>Fecha<input id="ventaFecha" type="datetime-local" required></label>
+              <label>Total<input id="ventaTotal" type="number" min="0.01" step="0.01" required></label>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit">Guardar</button>
+              <button class="ghost" type="button" onclick="resetVenta()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div id="ventasTable"></div>
+        </div>
+      </section>
+
+      <section id="detalles" class="tab-content">
+        <div class="section-head">
+          <div><h2>CRUD de detalles de venta</h2><p class="muted">Necesita un ID de venta y un ID de producto existentes.</p></div>
+          <button class="secondary" onclick="loadDetalles()">Actualizar</button>
+        </div>
+        <div class="card form-card">
+          <h3 id="detalleFormTitle">Crear detalle</h3>
+          <form id="detalleForm">
+            <input type="hidden" id="detalleId">
+            <div class="grid four">
+              <label>ID venta<input id="detalleVentaId" type="number" min="1" required></label>
+              <label>ID producto<input id="detalleProductoId" type="number" min="1" required></label>
+              <label>Cantidad<input id="detalleCantidad" type="number" min="0.01" step="0.01" required></label>
+              <label>Subtotal<input id="detalleSubtotal" type="number" min="0.01" step="0.01" required></label>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit">Guardar</button>
+              <button class="ghost" type="button" onclick="resetDetalle()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div id="detallesTable"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
