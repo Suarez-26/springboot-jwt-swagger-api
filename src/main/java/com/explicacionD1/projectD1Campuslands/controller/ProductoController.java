@@ -25,7 +25,7 @@ import java.util.List;
 public class ProductoController {
     private final ProductoService productoService;
 
-    @Operation(summary = "Ingresa datos de productos", description = "Requiere un ResquestBody o un json para ingresar información.")
+    @Operation(summary = "Crear producto", description = "Registra un producto nuevo.")
     @ApiResponses(
             value={
                     @ApiResponse(responseCode = "201", description = "Producto Creado exitosamente!"),
@@ -39,12 +39,16 @@ public class ProductoController {
 
     @Operation(summary = "Obtiene todos los productos", description = "No requiere parametro alguno")
     @GetMapping
+    @ApiResponse(responseCode = "200", description = "Productos consultados exitosamente")
     public ResponseEntity<List<ProductoResponse>> listar(){
         return ResponseEntity.ok(productoService.obtenerTodas());
     }
 
-    @Operation(summary = "Obtiene los productos filtrados por nombre",
-            description = "Requiere una varible de busqueda de la siguiente forma http://localhost:8080/buscarPorNombre?nombre='Pera'")
+        @Operation(summary = "Buscar productos por nombre", description = "Filtra los productos cuyo nombre coincide con el texto indicado.")
+        @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Productos consultados exitosamente"),
+            @ApiResponse(responseCode = "400", description = "El parámetro nombre es inválido")
+        })
     @GetMapping("/buscarPorNombre")
     public ResponseEntity<List<ProductoResponse>> mostrarPorNombre(
             @Parameter(description = "Nombre a filtrar", example = "Pizza")
@@ -54,6 +58,11 @@ public class ProductoController {
 
     //http://localhost:8080/api/productos/2
     @GetMapping("/{id}")
+        @Operation(summary = "Consultar producto por ID")
+        @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Producto encontrado"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+        })
     public ResponseEntity<ProductoResponse> obtenerPorId(
             @Parameter(description = "Id del producto a buscar", example = "1")
             @PathVariable Long id){
@@ -61,10 +70,21 @@ public class ProductoController {
     }
     //http://localhost:8080/api/productos/2
     @PutMapping("/{id}")
+        @Operation(summary = "Actualizar producto")
+        @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Producto actualizado exitosamente"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+        })
     public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest dto){
         return ResponseEntity.ok(productoService.actualizarProducto(id, dto));
     }
     @DeleteMapping("/{id}")
+        @Operation(summary = "Eliminar producto")
+        @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Producto eliminado exitosamente"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+        })
     public ResponseEntity<Void> eliminarProducto(@PathVariable Long id){
         productoService.eliminarProducto(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

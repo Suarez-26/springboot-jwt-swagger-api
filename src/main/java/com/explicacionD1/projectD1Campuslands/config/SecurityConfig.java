@@ -47,6 +47,12 @@ public class SecurityConfig {
                         // Permito acceso libre al login.
                         // Si lo protegiera, el usuario necesitaría token para obtener token.
                         .requestMatchers("/auth/login").permitAll()
+                        // Permito consultar la interfaz y el contrato de Swagger.
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
                         //Esta me permite acceso OPTIONS, desde el frotend, evitando el CORS
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // Permito endpoints públicos de persona.
@@ -54,6 +60,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/persona/public/**").permitAll()
                         // Todo lo demás requiere autenticación.
                         // Si no mandan token válido, no entra.
+                        .requestMatchers(
+    "/swagger-ui/**",
+    "/swagger-ui.html",
+    "/v3/api-docs/**"
+).permitAll()
                         .anyRequest().authenticated()
                 )
                 /*
